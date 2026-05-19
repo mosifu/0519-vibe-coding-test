@@ -37,13 +37,13 @@
     --muted:      次要文字颜色
   */
   :root {
-    --work: #1e3a5f;
-    --short-break: #5a8a7a;
-    --long-break: #4a7a9a;
-    --bg: #e8e6df;
-    --card: #fafaf6;
-    --text: #2c3038;
-    --muted: #7a8a9a;
+    --work: #e74c3c;
+    --short-break: #2ecc71;
+    --long-break: #3498db;
+    --bg: #1a1a2e;
+    --card: #16213e;
+    --text: #eee;
+    --muted: #888;
   }
 
   body {
@@ -68,7 +68,7 @@
     text-align: center;
     width: 380px;
     max-width: 95vw;        /* 小屏幕不溢出 */
-    box-shadow: 0 20px 60px rgba(0,0,0,0.08);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
   }
 
   /* ===== SVG 环形进度条区域 ===== */
@@ -96,7 +96,7 @@
   /* 背景轨道：深色圆圈 */
   .ring-bg {
     fill: none;
-    stroke: #e0ded8;
+    stroke: #1f2a40;
     stroke-width: 8;
   }
 
@@ -127,7 +127,7 @@
     font-weight: 700;
     font-variant-numeric: tabular-nums;  /* 等宽数字，避免数字变化时文字抖动 */
     letter-spacing: 2px;
-    color: #2c3038;
+    color: #fff;
   }
 
   .time-label {
@@ -146,7 +146,7 @@
     display: flex;
     gap: 6px;
     margin-bottom: 28px;
-    background: #eeece5;
+    background: #1f2a40;
     border-radius: 12px;
     padding: 4px;
   }
@@ -165,11 +165,10 @@
     letter-spacing: 0.5px;
   }
 
-  /* 激活态：白底 + 对应模式颜色 */
+  /* 激活态：半透明白底 + 对应模式颜色 */
   .mode-btn.active {
-    background: #fff;
-    color: #1e3a5f;
-    box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+    background: rgba(255,255,255,0.1);
+    color: #fff;
   }
 
   /* 三种模式的激活颜色，通过组合选择器精确匹配 */
@@ -210,7 +209,7 @@
     width: 72px;
     height: 72px;
     font-size: 22px;
-    box-shadow: 0 4px 20px rgba(30,58,95,0.2);
+    box-shadow: 0 4px 20px rgba(231,76,60,0.35);
   }
 
   .btn-start:hover  { transform: scale(1.06); }
@@ -220,14 +219,14 @@
   .btn-reset {
     background: transparent;
     color: var(--muted);
-    border: 2px solid #d0cec8;
+    border: 2px solid #2a3a50;
     width: 48px;
     height: 48px;
   }
 
   .btn-reset:hover {
-    border-color: #7a8a9a;
-    color: #5a6a7a;
+    border-color: var(--muted);
+    color: #bbb;
   }
 
   /* ===== 会话计数点 ===== */
@@ -247,13 +246,13 @@
     width: 10px;
     height: 10px;
     border-radius: 50%;
-    background: #d8d6ce;         /* 默认浅灰 */
+    background: #2a3a50;         /* 默认暗色 */
     transition: all 0.3s;
   }
 
   .session-dot.done {
-    background: var(--work);     /* 完成的番茄用墨蓝色 */
-    box-shadow: 0 0 8px rgba(30,58,95,0.4);  /* 发光效果 */
+    background: var(--work);     /* 完成的番茄用红色 */
+    box-shadow: 0 0 8px rgba(231,76,60,0.5);  /* 发光效果 */
   }
 
   .session-label {
@@ -339,9 +338,9 @@
     color:  进度环和按钮的主题色
   */
   const MODES = {
-    work:   { label: '工作', minutes: 25, color: '#1e3a5f' },
-    short:  { label: '短休息', minutes: 5,  color: '#5a8a7a' },
-    long:   { label: '长休息', minutes: 15, color: '#4a7a9a' },
+    work:   { label: '工作', minutes: 25, color: '#e74c3c' },
+    short:  { label: '短休息', minutes: 5,  color: '#2ecc71' },
+    long:   { label: '长休息', minutes: 15, color: '#3498db' },
   };
 
   // ============================================================
@@ -579,7 +578,7 @@
     if (Notification.permission === 'granted') {
       new Notification(title, {
         body,
-        icon: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="%231e3a5f"/><text x="50" y="58" text-anchor="middle" font-size="40" fill="white">🍅</text></svg>'
+        icon: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="%23e74c3c"/><text x="50" y="58" text-anchor="middle" font-size="40" fill="white">🍅</text></svg>'
       });
     } else if (Notification.permission === 'default') {
       // 首次使用，弹出浏览器权限请求
